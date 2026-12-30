@@ -1,8 +1,8 @@
 class RexAgentSidebar < Formula
   desc "Sidebar for Rex with only the messages of Claude Code or Codex"
   homepage "https://github.com/NakamaDevs/rex-agent-sidebar"
-  url "https://github.com/NakamaDevs/rex-agent-sidebar/releases/download/v0.2.3/rex-agent-sidebar-macos-arm64.tar.gz"
-  sha256 "1c319a78fc7d9b293dd43df54369909f29be47b35b8c7415be33964895b6b715"
+  url "https://github.com/NakamaDevs/rex-agent-sidebar/releases/download/v0.3.0/rex-agent-sidebar-macos-arm64.tar.gz"
+  sha256 "89b55c16516424a38114c19fe6b7d91eb03f16be2b65002ecfc4fed3aa5009ae"
   license "MIT"
 
   depends_on arch: :arm64
@@ -11,6 +11,7 @@ class RexAgentSidebar < Formula
   def install
     libexec.install Dir["*"]
     bin.install_symlink libexec/"bin/agent-sidebar"
+    bin.install_symlink libexec/"plugin.sh" => "rex-agent-sidebar"
     (prefix/"init.lua").write <<~LUA
       return dofile("#{opt_libexec}/init.lua")
     LUA
@@ -18,12 +19,19 @@ class RexAgentSidebar < Formula
 
   def caveats
     <<~EOS
-      Add this line to ~/.config/rex/init.lua, and run "rex config reload":
+      Add the plugin to your Rex config. This shows each step and asks first:
+        rex-agent-sidebar setup
+
+      Or add this line to ~/.config/rex/init.lua, and run "rex config reload":
         dofile("#{opt_prefix}/init.lua").setup{}
+
+      To check the signature of what you installed:
+        rex-agent-sidebar verify
     EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/agent-sidebar --version")
+    assert_match version.to_s, shell_output("#{bin}/rex-agent-sidebar --version")
   end
 end
