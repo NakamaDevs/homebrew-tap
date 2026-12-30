@@ -1,8 +1,8 @@
 class RexAgentSidebar < Formula
   desc "Sidebar for Rex with only the messages of Claude Code or Codex"
   homepage "https://github.com/NakamaDevs/rex-agent-sidebar"
-  url "https://github.com/NakamaDevs/rex-agent-sidebar/releases/download/v0.4.0/rex-agent-sidebar-macos-arm64.tar.gz"
-  sha256 "554c021f76c49135e0d0b5b1946e529be1ed47d2a095673d3c454dbda916c003"
+  url "https://github.com/NakamaDevs/rex-agent-sidebar/releases/download/v0.5.0/rex-agent-sidebar-macos-arm64.tar.gz"
+  sha256 "2d1a7ad3abafc17f8ee2e3edf3812cbd445b3fcb2ac6e884a0d06feca4d4f114"
   license "MIT"
 
   depends_on arch: :arm64
